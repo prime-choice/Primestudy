@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PrimeStudy</title>
+
+<style>
+*{box-sizing:border-box}
+body{
+ font-family:Arial,sans-serif;
+ background:#f2f8f5;
+ color:#18352a;
+ margin:0;
+ padding:20px;
+}
+.container{
+ max-width:500px;
+ margin:30px auto;
+ background:white;
+ padding:25px;
+ border-radius:18px;
+ box-shadow:0 5px 20px #0001;
+}
+h1{color:#087f5b;text-align:center}
+p{text-align:center;color:#66756e}
+label{display:block;margin-top:15px;font-weight:bold}
+input,select{
+ width:100%;
+ padding:13px;
+ margin-top:7px;
+ border:1px solid #ddd;
+ border-radius:9px;
+}
+button{
+ width:100%;
+ padding:14px;
+ margin-top:20px;
+ background:#087f5b;
+ color:white;
+ border:0;
+ border-radius:9px;
+ font-weight:bold;
+}
+.card{
+ background:#eaf7f0;
+ padding:17px;
+ margin-top:13px;
+ border-radius:12px;
+}
+.hidden{display:none}
+</style>
+</head>
+
+<body>
+
+<div class="container" id="register">
+<h1>PrimeStudy 🎓</h1>
+<p>Study Smarter. Learn Better. Achieve More.</p>
+
+<h2>Create Your Account</h2>
+
+<form id="form">
+<label>Full Name</label>
+<input id="name" required>
+
+<label>Email Address</label>
+<input id="email" type="email" required>
+
+<label>Username</label>
+<input id="username" required>
+
+<label>Education Level</label>
+<select id="level" required>
+<option value="">Select your level</option>
+<option>Secondary School</option>
+<option>University</option>
+</select>
+
+<label>Class or Level</label>
+<input id="class" placeholder="e.g. SS2 or 200 Level" required>
+
+<label>Password</label>
+<input id="password" type="password" minlength="8" required>
+
+<button type="submit">Create Account</button>
+</form>
+</div>
+
+<div class="container hidden" id="dashboard">
+<h1>PrimeStudy 🎓</h1>
+<h2 id="welcome"></h2>
+<p>Your personal learning space.</p>
+
+<div class="card">🤖 <b>AI Tutor</b><p>Learn difficult topics step by step.</p></div>
+<div class="card">📚 <b>Study Notes</b><p>Explore educational notes.</p></div>
+<div class="card">✍️ <b>Practice Questions</b><p>Test your knowledge.</p></div>
+<div class="card">🎓 <b>Exam Centre</b><p>WAEC, NECO, JAMB and NABTEB.</p></div>
+<div class="card">📅 <b>Study Planner</b><p>Organise your study time.</p></div>
+
+<button onclick="logout()">Log Out</button>
+</div>
+
+<script>
+document.getElementById("form").onsubmit=function(e){
+ e.preventDefault();
+
+ const student={
+ name:document.getElementById("name").value,
+ email:document.getElementById("email").value,
+ username:document.getElementById("username").value,
+ level:document.getElementById("level").value,
+ className:document.getElementById("class").value
+ };
+
+ localStorage.setItem("primeStudent",JSON.stringify(student));
+
+ document.getElementById("welcome").textContent=
+ "Welcome, "+student.name+"!";
+
+ document.getElementById("register").classList.add("hidden");
+ document.getElementById("dashboard").classList.remove("hidden");
+};
+
+function logout(){
+ document.getElementById("dashboard").classList.add("hidden");
+ document.getElementById("register").classList.remove("hidden");
+}
+</script>
+
+</body>
+  </html>
